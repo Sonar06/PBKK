@@ -66,9 +66,30 @@
                             0
                         </span>
                     </a>
-                    <a href="<?= base_url('login') ?>" class="btn btn-outline-primary">Masuk</a>
-                    <a href="<?= base_url('register') ?>" class="btn btn-primary">Daftar</a>
+
+                    <?php if (session()->get('isLoggedIn')): ?>
+                        <?php if (in_array(session()->get('role'), ['admin', 'operator'], true)): ?>
+                            <a href="<?= site_url('admin/products') ?>" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-speedometer2 me-1"></i>Panel Admin
+                            </a>
+                        <?php endif; ?>
+
+                        <span class="small text-muted d-none d-md-inline">
+                            Halo, <strong><?= esc(session()->get('name') ?? 'User') ?></strong>
+                        </span>
+
+                        <form action="<?= site_url('logout') ?>" method="POST" class="d-inline">
+                            <?= csrf_field() ?>
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-box-arrow-right me-1"></i>Logout
+                            </button>
+                        </form>
+                    <?php else: ?>
+                        <a href="<?= site_url('login') ?>" class="btn btn-outline-primary">Masuk</a>
+                        <a href="<?= site_url('register') ?>" class="btn btn-primary">Daftar</a>
+                    <?php endif; ?>
                 </div>
+
             </div>
         </div>
     </nav>
